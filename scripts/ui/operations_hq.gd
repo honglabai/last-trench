@@ -123,6 +123,42 @@ func _ready() -> void:
 	_build_stage_cards()
 	_build_map_pins()
 	refresh_hq_ui()
+	_apply_responsive_button_layout()
+	if get_viewport() and not get_viewport().size_changed.is_connected(_apply_responsive_button_layout):
+		get_viewport().size_changed.connect(_apply_responsive_button_layout)
+
+func _apply_responsive_button_layout() -> void:
+	if not is_inside_tree():
+		return
+	var vp_size := get_viewport_rect().size
+	if vp_size.x <= 0.0 or vp_size.y <= 0.0:
+		return
+	var btn_h: float = maxf(48.0, vp_size.y * 0.10)
+	var btn_gap: float = maxf(8.0, vp_size.y * 0.02)
+	var deploy_w: float = minf(vp_size.x * 0.42, btn_h * 5.0)
+
+	if deploy_button:
+		deploy_button.custom_minimum_size = Vector2(deploy_w, btn_h)
+	if prev_sector_btn:
+		prev_sector_btn.custom_minimum_size.y = maxf(40.0, vp_size.y * 0.075)
+	if next_sector_btn:
+		next_sector_btn.custom_minimum_size.y = maxf(40.0, vp_size.y * 0.075)
+
+	var briefing_vbox := get_node_or_null("MainSplit/BriefingPanel/VBox") as VBoxContainer
+	if briefing_vbox:
+		briefing_vbox.add_theme_constant_override("separation", int(round(btn_gap * 0.6)))
+
+	var footer_h: float = maxf(44.0, vp_size.y * 0.085)
+	var footer_w: float = minf(vp_size.x * 0.20, footer_h * 3.8)
+	for fb in [shop_button, guide_button, settings_button, title_button]:
+		if fb:
+			fb.custom_minimum_size = Vector2(footer_w, footer_h)
+	var footer := get_node_or_null("Footer") as Control
+	if footer:
+		footer.offset_top = -(footer_h + 20.0)
+	var main_split := get_node_or_null("MainSplit") as Control
+	if main_split:
+		main_split.offset_bottom = -(footer_h + 28.0)
 
 func _process(delta: float) -> void:
 	anim_time += delta

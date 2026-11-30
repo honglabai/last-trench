@@ -93,6 +93,9 @@ func _ready() -> void:
 		fullscreen_btn.pressed.connect(_on_fullscreen_pressed)
 		
 	_init_settings_sliders()
+	_apply_responsive_button_layout()
+	if get_viewport() and not get_viewport().size_changed.is_connected(_apply_responsive_button_layout):
+		get_viewport().size_changed.connect(_apply_responsive_button_layout)
 	
 	if guide_dialog:
 		guide_dialog.visible = false
@@ -100,6 +103,33 @@ func _ready() -> void:
 		settings_dialog.visible = false
 	if armory_shop:
 		armory_shop.visible = false
+
+func _apply_responsive_button_layout() -> void:
+	if not is_inside_tree():
+		return
+	var vp_size := get_viewport_rect().size
+	if vp_size.x <= 0.0 or vp_size.y <= 0.0:
+		return
+	var btn_h: float = maxf(44.0, vp_size.y * 0.10) # 10% of screen height
+	var btn_gap: float = maxf(6.0, vp_size.y * 0.02) # 2% of screen height
+	var btn_w: float = minf(vp_size.x * 0.86, btn_h * 5.0) # 5:1 width:height ratio
+
+	var buttons := [start_button, shop_button, guide_button, settings_button, exit_button]
+	for b in buttons:
+		if b:
+			b.custom_minimum_size = Vector2(btn_w, btn_h)
+
+	var vbox := get_node_or_null("CenterContainer/VBoxContainer") as VBoxContainer
+	if vbox:
+		vbox.add_theme_constant_override("separation", int(round(btn_gap)))
+
+	var cc := get_node_or_null("CenterContainer") as Control
+	if cc:
+		var total_h: float = btn_h * 5.0 + btn_gap * 4.0 + 30.0
+		cc.offset_left = -btn_w * 0.5 - 20.0
+		cc.offset_right = btn_w * 0.5 + 20.0
+		cc.offset_top = -(total_h + 16.0)
+		cc.offset_bottom = -10.0
 
 func _sync_settings_sliders() -> void:
 	if sensitivity_slider:

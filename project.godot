@@ -10,6 +10,8 @@ config/name="최후의 참호 - LAST TRENCH"
 run/main_scene="res://scenes/app/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0, 0, 0, 1)
 
 [display]
 
