@@ -603,10 +603,16 @@ func update_revives(revives_left: int) -> void:
 
 func update_ammo(current: int, reserve: int) -> void:
 	if ammo_label:
-		ammo_label.text = "%d / %d" % [current, reserve]
+		ammo_label.text = "%d / %d" % [maxi(0, current), maxi(0, reserve)]
 	if ammo_bar:
-		ammo_bar.max_value = 30 # standard scale
-		ammo_bar.value = current
+		var max_mag: int = maxi(1, current)
+		var p := get_tree().get_first_node_in_group("player") if is_inside_tree() else null
+		if p and p.get("weapon") and p.weapon:
+			max_mag = maxi(1, int(p.weapon.magazine_size))
+		elif ammo_bar.max_value > 1.0:
+			max_mag = int(ammo_bar.max_value)
+		ammo_bar.max_value = max_mag
+		ammo_bar.value = clampi(current, 0, max_mag)
 
 func update_grenade_count(count: int) -> void:
 	if grenade_label:
