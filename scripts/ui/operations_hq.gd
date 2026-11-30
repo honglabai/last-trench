@@ -133,23 +133,26 @@ func _apply_responsive_button_layout() -> void:
 	var vp_size := get_viewport_rect().size
 	if vp_size.x <= 0.0 or vp_size.y <= 0.0:
 		return
-	var btn_h: float = maxf(48.0, vp_size.y * 0.10)
-	var btn_gap: float = maxf(8.0, vp_size.y * 0.02)
+	var btn_h: float = maxf(54.0, vp_size.y * 0.115)
+	var btn_gap: float = maxf(5.0, vp_size.y * 0.012)
 	var deploy_w: float = minf(vp_size.x * 0.42, btn_h * 5.0)
 
 	if deploy_button:
 		deploy_button.custom_minimum_size = Vector2(deploy_w, btn_h)
 	if prev_sector_btn:
-		prev_sector_btn.custom_minimum_size.y = maxf(40.0, vp_size.y * 0.075)
+		prev_sector_btn.custom_minimum_size.y = maxf(48.0, vp_size.y * 0.09)
 	if next_sector_btn:
-		next_sector_btn.custom_minimum_size.y = maxf(40.0, vp_size.y * 0.075)
+		next_sector_btn.custom_minimum_size.y = maxf(48.0, vp_size.y * 0.09)
 
 	var briefing_vbox := get_node_or_null("MainSplit/BriefingPanel/VBox") as VBoxContainer
 	if briefing_vbox:
 		briefing_vbox.add_theme_constant_override("separation", int(round(btn_gap * 0.6)))
 
-	var footer_h: float = maxf(44.0, vp_size.y * 0.085)
-	var footer_w: float = minf(vp_size.x * 0.20, footer_h * 3.8)
+	var footer_h: float = maxf(50.0, vp_size.y * 0.10)
+	var footer_w: float = minf(vp_size.x * 0.21, footer_h * 3.8)
+	var footer_hbox := get_node_or_null("Footer/HBox") as HBoxContainer
+	if footer_hbox:
+		footer_hbox.add_theme_constant_override("separation", int(round(maxf(6.0, vp_size.x * 0.01))))
 	for fb in [shop_button, guide_button, settings_button, title_button]:
 		if fb:
 			fb.custom_minimum_size = Vector2(footer_w, footer_h)

@@ -110,8 +110,8 @@ func _apply_responsive_button_layout() -> void:
 	var vp_size := get_viewport_rect().size
 	if vp_size.x <= 0.0 or vp_size.y <= 0.0:
 		return
-	var btn_h: float = maxf(44.0, vp_size.y * 0.10) # 10% of screen height
-	var btn_gap: float = maxf(6.0, vp_size.y * 0.02) # 2% of screen height
+	var btn_h: float = maxf(52.0, vp_size.y * 0.115) # 11.5% of screen height
+	var btn_gap: float = maxf(4.0, vp_size.y * 0.012) # 1.2% of screen height
 	var btn_w: float = minf(vp_size.x * 0.86, btn_h * 5.0) # 5:1 width:height ratio
 
 	var buttons := [start_button, shop_button, guide_button, settings_button, exit_button]
